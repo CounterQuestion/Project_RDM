@@ -7,7 +7,7 @@ using Jitter2.Collision.Shapes;
 
 namespace Project_RDM
 {
-    internal class Level_test01
+    internal class Level_test
     {
         public void Draw()
         {

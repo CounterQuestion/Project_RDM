@@ -28,14 +28,15 @@ namespace Project_RDM
             freecamera.FovY = 45;
             freecamera.Projection = CameraProjection.Perspective;
 
+            Level_test cube = new Level_test();
+
             while (!Raylib.WindowShouldClose())
             {
                 Raylib.BeginDrawing();
                 Raylib.BeginMode3D(freecamera);
 
                 Raylib.ClearBackground(Color.SkyBlue);
-                
-                Raylib.DrawCube(Vector3.Zero, 10.0f, 10.0f, 10.0f, Color.White);
+                cube.Draw();
 
                 Raylib.EndMode3D();
                 Raylib.EndDrawing();

@@ -21,19 +21,13 @@ namespace Project_RDM
             Raylib.SetExitKey(KeyboardKey.Escape);
             Raylib.SetConfigFlags(ConfigFlags.ResizableWindow);
 
-            Camera3D freecamera = new Camera3D();
-            freecamera.Position = new Vector3(0.0f, 0.0f, 40.0f);
-            freecamera.Target = new Vector3(0.0f, 0.0f, 0.0f);
-            freecamera.Up = new Vector3(0.0f, 1.0f, 0.0f);
-            freecamera.FovY = 45;
-            freecamera.Projection = CameraProjection.Perspective;
-
             Level_test cube = new Level_test();
+            FreeCamera fcam = new FreeCamera();
 
             while (!Raylib.WindowShouldClose())
             {
                 Raylib.BeginDrawing();
-                Raylib.BeginMode3D(freecamera);
+                Raylib.BeginMode3D(FreeCamera.freecamera);
 
                 Raylib.ClearBackground(Color.SkyBlue);
                 cube.Draw();

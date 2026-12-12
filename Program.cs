@@ -20,12 +20,14 @@ namespace Project_RDM
             Raylib.SetTargetFPS(60);
             Raylib.SetExitKey(KeyboardKey.Escape);
             Raylib.SetConfigFlags(ConfigFlags.ResizableWindow);
+            Raylib.DisableCursor();
 
             Level_test cube = new Level_test();
             FreeCamera fcam = new FreeCamera();
 
             while (!Raylib.WindowShouldClose())
             {
+                fcam.FreeCameraUpdate();
                 Raylib.BeginDrawing();
                 Raylib.BeginMode3D(FreeCamera.freecamera);
 

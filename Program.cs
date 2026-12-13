@@ -4,11 +4,14 @@ using System.Numerics;
 using Jitter2.LinearMath;
 using Jitter2.Dynamics;
 using Jitter2.Collision.Shapes;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Project_RDM
 {
     internal class Program
     {
+        public static World gameworld = new World();
+
         static void Main()
         {
             GameBuild();
@@ -22,20 +25,31 @@ namespace Project_RDM
             Raylib.SetConfigFlags(ConfigFlags.ResizableWindow);
             Raylib.DisableCursor();
 
-            Level_test cube = new Level_test();
+            gameworld.Gravity = new JVector(0, -400, 0);
+
+            Level_test testworld = new Level_test();
             FreeCamera fcam = new FreeCamera();
+            Player player = new Player();
+
+            testworld.Colision();
 
             while (!Raylib.WindowShouldClose())
             {
+                player.InputUpdate();
+
+                gameworld.Step(Raylib.GetFrameTime(), true); // шаг физики
+                player.Physics();
+
                 fcam.FreeCameraUpdate();
-                Raylib.BeginDrawing();
+
+                Raylib.BeginDrawing(); // НАЧАЛО ОТРИСОВКИ
                 Raylib.BeginMode3D(FreeCamera.freecamera);
 
-                Raylib.ClearBackground(Color.SkyBlue);
-                cube.Draw();
+                testworld.Draw();
+                player.Draw();
 
                 Raylib.EndMode3D();
-                Raylib.EndDrawing();
+                Raylib.EndDrawing(); // КОНЕЦ ОТРИСОВКИ
             }
             Raylib.CloseWindow();
 

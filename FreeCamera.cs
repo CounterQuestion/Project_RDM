@@ -8,15 +8,17 @@ namespace Project_RDM
         public static Camera3D freecamera = new Camera3D();
         private float freecameraSens = 0.1f;
         private float freecameraSpeed = 3.0f;
+        private int CurrentFOV = 75;
+        private int MinFOV = 35;
+        private int ChoiseFOV = 75;
 
         public FreeCamera() // один раз
         {
             freecamera.Position = new Vector3(0.0f, 0.0f, 40.0f);
             freecamera.Target = new Vector3(0.0f, 0.0f, 0.0f);
             freecamera.Up = new Vector3(0.0f, 1.0f, 0.0f);
-            freecamera.FovY = 45;
+            freecamera.FovY = CurrentFOV;
             freecamera.Projection = CameraProjection.Perspective;
-
         }
         public void FreeCameraUpdate() // для цикла
         {
@@ -26,11 +28,15 @@ namespace Project_RDM
 
             if (Raylib.IsKeyDown(KeyboardKey.Up))
             {
-                freecameraSpeed += 1.0f;
+                freecameraSpeed += 0.5f;
             }
             if (Raylib.IsKeyDown(KeyboardKey.Down))
             {
-                freecameraSpeed -= 1.0f;
+                freecameraSpeed -= 0.5f;
+            }
+            if(Raylib.IsKeyDown(KeyboardKey.Z))
+            {
+                CurrentFOV -= 29;
             }
             if (Raylib.IsMouseButtonDown(MouseButton.Left))
             {
@@ -63,6 +69,11 @@ namespace Project_RDM
                 freecamera.Target.Y -= freecameraSpeed;
             }
 
+            CurrentFOV += 5;
+            freecamera.FovY = CurrentFOV;
+            CurrentFOV = Math.Clamp(CurrentFOV, MinFOV, ChoiseFOV);
+
+            freecameraSpeed = Math.Clamp(freecameraSpeed, 1.0f, 50.0f);
             Raylib.UpdateCameraPro(ref freecamera, mov, rot, 0.0f);
         }
 

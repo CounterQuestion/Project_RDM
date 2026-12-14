@@ -40,7 +40,7 @@ namespace Project_RDM
         {
             if(Raylib.IsKeyDown(KeyboardKey.R))
             {
-                playerCol.Position = new JVector(0.0f, 500.0f, 0.0f);
+                playerCol.Position = new JVector(0.0f, 1200.0f, 0.0f);
             }
         }
     }

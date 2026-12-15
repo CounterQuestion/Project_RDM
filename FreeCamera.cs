@@ -6,11 +6,16 @@ namespace Project_RDM
     public class FreeCamera
     {
         public static Camera3D freecamera = new Camera3D();
-        private float freecameraSens = 0.1f;
-        private float freecameraSpeed = 3.0f;
-        private int CurrentFOV = 75;
-        private int MinFOV = 35;
-        private int ChoiseFOV = 75;
+
+        private float freecameraSpeed = 3.0f; // Скорость
+
+        private float CurrentSens = 0.9f; // Нынешний Сенс
+        private float MinSens = 0.1f; // Минимальный Сенс
+        private float ChoiseSens = 0.9f; // Выбранный Сенс
+
+        private int CurrentFOV = 75; // Нынешний FOV
+        private int MinFOV = 35; // Минимальный FOV
+        private int ChoiseFOV = 75; // Выбранный FOV игроком
 
         public FreeCamera() // один раз
         {
@@ -37,10 +42,11 @@ namespace Project_RDM
             if(Raylib.IsKeyDown(KeyboardKey.Z))
             {
                 CurrentFOV -= 29;
+                CurrentSens -= 0.09f;
             }
             if (Raylib.IsMouseButtonDown(MouseButton.Left))
             {
-                Raylib.UpdateCameraPro(ref freecamera, Vector3.Zero, rot = new Vector3(mouseinput.X * freecameraSens, mouseinput.Y * freecameraSens, 0.0f), 0.0f);
+                Raylib.UpdateCameraPro(ref freecamera, Vector3.Zero, rot = new Vector3(mouseinput.X * CurrentSens, mouseinput.Y * CurrentSens, 0.0f), 0.0f);
             }
             if (Raylib.IsKeyDown(KeyboardKey.W))
             {
@@ -73,7 +79,11 @@ namespace Project_RDM
             freecamera.FovY = CurrentFOV;
             CurrentFOV = Math.Clamp(CurrentFOV, MinFOV, ChoiseFOV);
 
+            CurrentSens -= 0.1f;
+            CurrentSens = Math.Clamp(CurrentSens, MinSens, ChoiseSens);
+
             freecameraSpeed = Math.Clamp(freecameraSpeed, 1.0f, 50.0f);
+
             Raylib.UpdateCameraPro(ref freecamera, mov, rot, 0.0f);
         }
 

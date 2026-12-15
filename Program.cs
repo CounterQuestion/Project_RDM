@@ -11,7 +11,7 @@ namespace Project_RDM
     internal class Program
     {
         public static World gameworld = new World();
-
+ 
         static void Main()
         {
             GameBuild();
@@ -30,12 +30,14 @@ namespace Project_RDM
             Level_test testworld = new Level_test();
             FreeCamera fcam = new FreeCamera();
             Player player = new Player();
+            MainController maincontroller = new MainController();
 
             testworld.Colision();
 
             while (!Raylib.WindowShouldClose())
             {
                 player.InputUpdate();
+                maincontroller.InputUpdate();
 
                 gameworld.Step(Raylib.GetFrameTime(), true); // шаг физики
                 player.Physics();
@@ -43,7 +45,7 @@ namespace Project_RDM
                 fcam.FreeCameraUpdate();
 
                 Raylib.BeginDrawing(); // НАЧАЛО ОТРИСОВКИ
-                Raylib.BeginMode3D(FreeCamera.freecamera);
+                Raylib.BeginMode3D(MainController.activeCamera);
 
                 testworld.Draw();
                 player.Draw();

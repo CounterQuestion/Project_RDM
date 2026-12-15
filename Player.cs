@@ -12,6 +12,10 @@ namespace Project_RDM
 {
     internal class Player
     {
+        public static Camera3D playercamera = new Camera3D();
+
+        private int ChoiseFOV = 90; // Выбранный Игроком FOV
+
         private Vector3 capsuleBottom = new Vector3(0.0f, 16.0f, 0.0f);
         private Vector3 oldPos = new Vector3(0.0f, 0.0f, 0.0f);
         private Vector3 newPos = new Vector3(0.0f, 0.0f, 0.0f);
@@ -24,6 +28,12 @@ namespace Project_RDM
             playerCol.AddShape(new CapsuleShape(16.0f, 40.0f));
             playerCol.Position = new JVector(0.0f, 36.0f, 0.0f);
             playerCol.SetMassInertia(new JSymmetricMatrix(), 1.0f / 80.0f, setAsInverse: true);
+
+            playercamera.Position = new Vector3(0.0f, 48.0f, 0.0f);
+            playercamera.Target = new Vector3(0.0f, 48.0f, 1.0f);
+            playercamera.Up = new Vector3(0.0f, 1.0f, 0.0f);
+            playercamera.FovY = ChoiseFOV;
+            playercamera.Projection = CameraProjection.Perspective;
         }
         public void Draw() // отрисовОЧКА
         {
@@ -31,16 +41,24 @@ namespace Project_RDM
         }
         public void Physics() // физика и коллизия
         {
-            capsuleBottom = new Vector3(playerCol.Position.X, playerCol.Position.Y - 20.0f, playerCol.Position.Z);
+            capsuleBottom = new Vector3(playerCol.Position.X, playerCol.Position.Y - 20.0f, playerCol.Position.Z); // Чтобы капсыла была где колайдер
             newPos = capsuleBottom - oldPos;
 
-            oldPos = Vector3.Zero;
+            playercamera.Position += newPos; // Возврат положения
+            playercamera.Target += newPos; // Возврат таргета
+
+            oldPos = capsuleBottom;
+            newPos = Vector3.Zero;
         }
         public void InputUpdate() // эээ инпуты
         {
-            if(Raylib.IsKeyDown(KeyboardKey.R))
+            if(MainController.whatCamera == false)
             {
-                playerCol.Position = new JVector(0.0f, 1200.0f, 0.0f);
+                MainController.activeCamera = playercamera;
+                if (Raylib.IsKeyDown(KeyboardKey.R))
+                {
+                    playerCol.Position = new JVector(0.0f, 1200.0f, 0.0f);
+                }
             }
         }
     }

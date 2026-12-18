@@ -14,51 +14,80 @@ namespace Project_RDM
     {
         public static Camera3D playercamera = new Camera3D();
 
-        private int ChoiseFOV = 90; // Выбранный Игроком FOV
+        private float ChoiseSens = 0.5f; // Выбранный Игроком Сенс
+        private float CurrentSens = 0.5f; // Нынешний Сенс
+        private float MinSens = 0.1f; // Минимальный Сенс (НЕ ТРОГАТЬ!!! ЕБАНЁТ!!!)
 
-        private Vector3 capsuleBottom = new Vector3(0.0f, 16.0f, 0.0f);
+        private int ChoiseFOV = 90; // Выбранный FOV игроком
+        private int CurrentFOV = 90; // Нынешний FOV
+        private int MinFOV = 35; // Минимальный FOV
+
+        private Vector3 capsuleBottom = new Vector3(0.0f, 1.6f, 0.0f);
         private Vector3 oldPos = new Vector3(0.0f, 0.0f, 0.0f);
         private Vector3 newPos = new Vector3(0.0f, 0.0f, 0.0f);
         private RigidBody playerCol = Program.gameworld.CreateRigidBody();
 
+        private const float playerFriction = 0.0f;
+
         private float playerSpeed = 7.0f;
 
-        public Player() // хуй знает чо сюда писать
+        public Player() // хуй знает чо сюда писать (вынести в класс)
         {
-            playerCol.AddShape(new CapsuleShape(16.0f, 40.0f));
-            playerCol.Position = new JVector(0.0f, 36.0f, 0.0f);
+            playerCol.AddShape(new CapsuleShape(1.6f, 4.0f));
+            playerCol.Position = new JVector(0.0f, 3.6f, 0.0f);
             playerCol.SetMassInertia(new JSymmetricMatrix(), 1.0f / 80.0f, setAsInverse: true);
 
-            playercamera.Position = new Vector3(0.0f, 48.0f, 0.0f);
-            playercamera.Target = new Vector3(0.0f, 48.0f, 1.0f);
+            playercamera.Position = new Vector3(0.0f, 4.8f, 0.0f);
+            playercamera.Target = new Vector3(0.0f, 4.8f, 1.0f);
             playercamera.Up = new Vector3(0.0f, 1.0f, 0.0f);
             playercamera.FovY = ChoiseFOV;
             playercamera.Projection = CameraProjection.Perspective;
         }
         public void Draw() // отрисовОЧКА
         {
-            Raylib.DrawCapsule(capsuleBottom, capsuleBottom + new Vector3(0.0f, 56.0f, 0.0f), 16.0f, 16, 8, Color.White);
+            Raylib.DrawCapsule(capsuleBottom, capsuleBottom + new Vector3(0.0f, 5.6f, 0.0f), 1.6f, 16, 8, Color.White);
         }
-        public void Physics() // физика и коллизия
+        public void Physics() // хуйня с движением и поворотом хуйни
         {
-            capsuleBottom = new Vector3(playerCol.Position.X, playerCol.Position.Y - 20.0f, playerCol.Position.Z); // Чтобы капсыла была где колайдер
-            newPos = capsuleBottom - oldPos;
+            capsuleBottom = new Vector3(playerCol.Position.X, playerCol.Position.Y - 2.0f, playerCol.Position.Z);
 
-            playercamera.Position += newPos; // Возврат положения
-            playercamera.Target += newPos; // Возврат таргета
+            newPos = capsuleBottom - oldPos;
+            playercamera.Position += newPos;
+            playercamera.Target += newPos;
 
             oldPos = capsuleBottom;
             newPos = Vector3.Zero;
         }
         public void InputUpdate() // эээ инпуты
         {
-            if(MainController.whatCamera == false)
+            Vector3 mov = Vector3.Zero;
+            Vector3 rot = Vector3.Zero;
+            Vector2 mouseinput = Raylib.GetMouseDelta();
+
+            if (MainController.whatCamera == false)
             {
                 MainController.activeCamera = playercamera;
+
+                Raylib.UpdateCameraPro(ref playercamera, Vector3.Zero, rot = new Vector3(mouseinput.X * CurrentSens, mouseinput.Y * CurrentSens, 0.0f), 0.0f);
+
                 if (Raylib.IsKeyDown(KeyboardKey.R))
                 {
-                    playerCol.Position = new JVector(0.0f, 1200.0f, 0.0f);
+                    playerCol.Position = new JVector(0.0f, 100.0f, 0.0f);
                 }
+                if (Raylib.IsKeyDown(KeyboardKey.Up))
+                {
+                    playerSpeed += 0.5f;
+                }
+                if (Raylib.IsKeyDown(KeyboardKey.Down))
+                {
+                    playerSpeed -= 0.5f;
+                }
+
+
+
+                playerSpeed = Math.Clamp(playerSpeed, 1.0f, 10.0f);
+
+                Raylib.UpdateCameraPro(ref playercamera, mov, rot, 0.0f);
             }
         }
     }

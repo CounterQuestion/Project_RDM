@@ -12,7 +12,7 @@ namespace Project_RDM
         public void Draw()
         {
             Raylib.ClearBackground(Color.DarkBlue);
-            Raylib.DrawGrid(32, 32.0f);
+            Raylib.DrawGrid(29, 6.0f);
         }
         public void Colision()
         {

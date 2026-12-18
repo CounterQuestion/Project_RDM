@@ -25,7 +25,7 @@ namespace Project_RDM
             Raylib.SetConfigFlags(ConfigFlags.ResizableWindow);
             Raylib.DisableCursor();
 
-            gameworld.Gravity = new JVector(0, -800, 0);
+            gameworld.Gravity = new JVector(0, -80, 0);
 
             Level_test testworld = new Level_test();
             FreeCamera fcam = new FreeCamera();

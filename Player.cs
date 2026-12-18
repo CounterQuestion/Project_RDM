@@ -14,7 +14,7 @@ namespace Project_RDM
     {
         public static Camera3D playercamera = new Camera3D();
 
-        private float ChoiseSens = 0.2f; // "Матушка пресвятая Богородица! Сама слети, нет - дак посыльников пошли: сынка, как соколка, а девушку, как ластушку”. Водушки зачерпнуть, правым коленом на порог ступить, проговорить это и выпить так, чтобы за пазуху текло.
+        private float ChoiseSens = 0.2f;
 
         private int ChoiseFOV = 90; // Выбранный FOV игроком
 

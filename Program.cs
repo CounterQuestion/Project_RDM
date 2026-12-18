@@ -19,11 +19,8 @@ namespace Project_RDM
 
         static void GameBuild()
         {
-            Raylib.InitWindow(1600, 800, "Project RDM");
-            Raylib.SetTargetFPS(60);
-            Raylib.SetExitKey(KeyboardKey.Escape);
-            Raylib.SetConfigFlags(ConfigFlags.ResizableWindow);
-            Raylib.DisableCursor();
+            Window window = new Window();
+            window.InitWindow();
 
             gameworld.Gravity = new JVector(0, -80, 0);
 

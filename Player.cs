@@ -14,13 +14,9 @@ namespace Project_RDM
     {
         public static Camera3D playercamera = new Camera3D();
 
-        private float ChoiseSens = 1.0f; // СДЕЛАТЬ СНАЧАЛА КАМЕРУ ПОТОМ ЭТУ ХУЙНЮ
-        private float CurrentSens = 1.0f; // Нынешний Сенс
-        private float MinSens = 0.1f; // СДЕЛАТЬ СНАЧАЛА КАМЕРУ ПОТОМ ЭТУ ХУЙНЮ
+        private float ChoiseSens = 0.2f; // "Матушка пресвятая Богородица! Сама слети, нет - дак посыльников пошли: сынка, как соколка, а девушку, как ластушку”. Водушки зачерпнуть, правым коленом на порог ступить, проговорить это и выпить так, чтобы за пазуху текло.
 
         private int ChoiseFOV = 90; // Выбранный FOV игроком
-        private int CurrentFOV = 90; // Нынешний FOV
-        private int MinFOV = 35; // Минимальный FOV
 
         private Vector3 capsuleBottom = new Vector3(0.0f, 1.6f, 0.0f);
         private Vector3 oldPos = new Vector3(0.0f, 0.0f, 0.0f);
@@ -68,7 +64,7 @@ namespace Project_RDM
             {
                 MainController.activeCamera = playercamera;
 
-                Raylib.UpdateCameraPro(ref playercamera, Vector3.Zero, rot = new Vector3(mouseinput.X * CurrentSens, mouseinput.Y * CurrentSens, 0.0f), 0.0f);
+                Raylib.UpdateCameraPro(ref playercamera, Vector3.Zero, rot = new Vector3(mouseinput.X * ChoiseSens, mouseinput.Y * ChoiseSens, 0.0f), 0.0f);
 
                 if (Raylib.IsKeyDown(KeyboardKey.R))
                 {
@@ -82,7 +78,16 @@ namespace Project_RDM
                 {
                     playerSpeed -= 0.5f;
                 }
+                if (Raylib.IsKeyPressed(KeyboardKey.Right))
+                {
+                    ChoiseSens += 0.05f;
+                }
+                if (Raylib.IsKeyPressed(KeyboardKey.Left))
+                {
+                    ChoiseSens -= 0.05f;
+                }
 
+                ChoiseSens = Math.Clamp(ChoiseSens, 0.01f, 5.0f); // Я долбаёб
 
                 playerSpeed = Math.Clamp(playerSpeed, 1.0f, 10.0f);
 

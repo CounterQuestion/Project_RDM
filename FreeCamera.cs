@@ -9,12 +9,9 @@ namespace Project_RDM
 
         private float freecameraSpeed = 1.0f; // Скорость камеры
 
-        private float ChoiseSens = 1.0f; // Выбранный Игроком Сенс
-        private float CurrentSens = 1.0f; // Нынешний Сенс
+        private float ChoiseSens = 0.2f; // Выбранный Игроком Сенс
+        private float CurrentSens = 0.2f; // Нынешний Сенс
         private float MinSens = 0.1f; // Минимальный Сенс
-        // Такс, тут у меня ошибочка: Я отнимаю каждый кадр, из-за этого фактическая чуствительность - это и есть минимум.
-        // Выбранный сенс ни на что не влияет. Нужно придумать хуйню где каждый кадр значение будет прибавляться и упираться в выьбранный сенс.
-        // Пока эта хуета забракована
 
         private int ChoiseFOV = 75; // Выбранный FOV игроком
         private int CurrentFOV = 75; // Нынешний FOV
@@ -47,8 +44,8 @@ namespace Project_RDM
                 }
                 if (Raylib.IsKeyDown(KeyboardKey.Z))
                 {
-                    CurrentFOV -= 29;
-                    CurrentSens -= 0.09f;
+                    CurrentFOV = CurrentFOV / 50;
+                    CurrentSens = CurrentSens / 50f;
                 }
                 if (Raylib.IsMouseButtonDown(MouseButton.Left))
                 {

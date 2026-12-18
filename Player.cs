@@ -14,9 +14,9 @@ namespace Project_RDM
     {
         public static Camera3D playercamera = new Camera3D();
 
-        private float ChoiseSens = 0.5f; // Выбранный Игроком Сенс
-        private float CurrentSens = 0.5f; // Нынешний Сенс
-        private float MinSens = 0.1f; // Минимальный Сенс (НЕ ТРОГАТЬ!!! ЕБАНЁТ!!!)
+        private float ChoiseSens = 1.0f; // СДЕЛАТЬ СНАЧАЛА КАМЕРУ ПОТОМ ЭТУ ХУЙНЮ
+        private float CurrentSens = 1.0f; // Нынешний Сенс
+        private float MinSens = 0.1f; // СДЕЛАТЬ СНАЧАЛА КАМЕРУ ПОТОМ ЭТУ ХУЙНЮ
 
         private int ChoiseFOV = 90; // Выбранный FOV игроком
         private int CurrentFOV = 90; // Нынешний FOV
@@ -82,7 +82,6 @@ namespace Project_RDM
                 {
                     playerSpeed -= 0.5f;
                 }
-
 
 
                 playerSpeed = Math.Clamp(playerSpeed, 1.0f, 10.0f);
